@@ -182,6 +182,15 @@
     });
   }
 
+  function initReplayJourney() {
+    var btn = document.getElementById("replay-journey");
+    if (!btn) return;
+
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
   function initMemoriesCarousel() {
     var track = document.getElementById("memories-track");
     var prevBtn = document.getElementById("memories-prev");
@@ -250,7 +259,7 @@
   }
 
   function initRevealAnimations() {
-    var sections = document.querySelectorAll(".save-date, .love-story, .gallery, .the-couple, .engagement-details, .countdown, .blessings, .memories, .quote, .thank-you");
+    var sections = document.querySelectorAll(".save-date, .love-story, .gallery, .letter, .bloom, .finale, .the-couple, .engagement-details, .countdown, .blessings, .memories, .quote, .thank-you");
 
     sections.forEach(function (section) {
       var reveals = section.querySelectorAll(".reveal");
@@ -409,6 +418,7 @@
     initCountdown();
     initMemoriesCarousel();
     initScrollToTop();
+    initReplayJourney();
   }
 
   if (!overlay || !video) {
@@ -423,7 +433,7 @@
     overlay.classList.add("is-playing");
     tapHint.classList.add("is-hidden");
     startBackgroundMusic();
-    video.muted = false;
+    video.muted = true;
     video.currentTime = 0;
 
     var playPromise = video.play();
@@ -452,6 +462,7 @@
     initCountdown();
     initMemoriesCarousel();
     initScrollToTop();
+    initReplayJourney();
 
     setTimeout(function () {
       overlay.classList.add("is-hidden");
