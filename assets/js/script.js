@@ -28,7 +28,7 @@
       "</svg>",
   };
 
-  var heroFloatTypes = ["petal", "petal", "petal", "petal", "heart", "sparkle"];
+  var heroFloatTypes = ["petal", "petal", "petal", "petal", "petal", "sparkle", "sparkle"];
 
   document.body.classList.add("intro-active");
 
